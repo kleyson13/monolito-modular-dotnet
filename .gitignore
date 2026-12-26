@@ -1,0 +1,9 @@
+artifacts/
+bin/
+obj/
+TestResults/
+.env
+.vs/
+.idea/
+*.user
+.DS_Store

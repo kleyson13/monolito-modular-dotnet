@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: loja
+          POSTGRES_PASSWORD: loja
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-retries 10
+    env:
+      LOJA_TESTES_POSTGRES: Host=localhost;Username=loja;Password=loja
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+      - run: dotnet restore Loja.slnx
+      - run: dotnet build Loja.slnx --no-restore
+      - run: dotnet test Loja.slnx --no-build
+      - run: dotnet format Loja.slnx --verify-no-changes --no-restore

@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Loja.Api\Loja.Api.csproj" />
+    <ProjectReference Include="..\Loja.Domain.UnitTests\Loja.Domain.UnitTests.csproj" />
+    <ProjectReference Include="..\Loja.IntegrationTests\Loja.IntegrationTests.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="NetArchTest.Rules" />
+  </ItemGroup>
+
+</Project>

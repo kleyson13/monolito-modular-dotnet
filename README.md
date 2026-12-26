@@ -1,4 +1,4 @@
-# Testes de arquitetura em .NET
+# Monólito modular em .NET
 
 Uma loja pequena (catálogo e pedidos) em que as regras de arquitetura, de organização e de nomes são testes. Quem quebra uma regra vê o build falhar com o nome da classe:
 
